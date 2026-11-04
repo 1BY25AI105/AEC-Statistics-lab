@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Continuous Probability Distributions: Industry Applications</title>
+  <style>
+    :root {
+      --ink: #17233b;
+      --muted: #65718a;
+      --primary: #4057d6;
+      --surface: #ffffff;
+      --page: #f4f6fb;
+      --line: #e4e8f1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--page);
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    .topbar {
+      max-width: 1180px;
+      margin: auto;
+      padding: 17px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { font-weight: 750; letter-spacing: -.3px; }
+    .brand span { color: var(--primary); }
+    nav { display: flex; flex-wrap: wrap; gap: 7px; }
+    nav button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 14px;
+      transition: background 0.15s, color 0.15s;
+    }
+    nav button:hover, nav button.active {
+      color: var(--primary);
+      background: #eef0ff;
+    }
+    main { max-width: 1180px; margin: auto; padding: 42px 24px 64px; }
+    .hero {
+      padding: 42px;
+      border-radius: 22px;
+      color: white;
+      background: linear-gradient(120deg, #263b91, #5369e8);
+      margin-bottom: 30px;
+    }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; opacity: .8; }
+    h1 { font-size: clamp(28px, 4vw, 43px); line-height: 1.12; margin: 12px 0; max-width: 720px; }
+    .hero p { color: #e1e6ff; max-width: 680px; line-height: 1.7; margin-bottom: 0; }
+    .section-heading { margin: 34px 0 17px; }
+    .section-heading h2 { margin: 0 0 7px; font-size: 23px; }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .module-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .module-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .18s, box-shadow .18s;
+      color: inherit;
+      font: inherit;
+    }
+    .module-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px #1d2b5012; }
+    .number {
+      width: 37px; height: 37px; display: grid; place-items: center;
+      border-radius: 11px; background: #eef0ff; color: var(--primary);
+      font-weight: 750; margin-bottom: 17px;
+    }
+    .module-card h3 { margin: 0 0 9px; font-size: 18px; }
+    .module-card p { margin: 0; color: var(--muted); line-height: 1.55; font-size: 14px; }
+    .tag { display: inline-block; margin-top: 17px; color: var(--primary); font-size: 12px; font-weight: 700; }
+    .page-title { margin-bottom: 24px; }
+    .page-title h1 { color: var(--ink); font-size: clamp(27px, 4vw, 36px); margin: 8px 0; }
+    .page-title p { color: var(--muted); line-height: 1.6; max-width: 760px; }
+    .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 15px; padding: 22px; min-width: 0;
+    }
+    .panel h2 { font-size: 17px; margin: 0 0 13px; }
+    .panel p { color: var(--muted); line-height: 1.65; margin: 0; font-size: 14px; }
+    .wide { grid-column: 1 / -1; }
+    .placeholder {
+      min-height: 145px; display: grid; place-items: center; text-align: center;
+      border: 1px dashed #cbd2e3; border-radius: 11px; background: #fafbfe;
+      color: #8993a8; padding: 18px; font-size: 14px;
+    }
+    .formula {
+      background: #f7f8ff; border: 1px solid #e5e8ff; border-radius: 10px;
+      padding: 15px; color: #3447a8; font-family: Georgia, serif;
+      font-size: 18px; text-align: center; line-height: 1.4;
+    }
+    .note { margin-top: 22px; color: var(--muted); font-size: 13px; text-align: center; }
+    footer { text-align: center; color: var(--muted); font-size: 12px; padding: 22px; }
+
+    .input-grid, .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); font-weight: 650; margin-bottom: 6px; }
+    .field input { width: 100%; padding: 11px; border: 1px solid #dce1ed; border-radius: 9px; font: inherit; color: var(--ink); }
+    .field input:focus { outline: 2px solid #cbd2ff; border-color: var(--primary); }
+    .metric { padding: 14px; border: 1px solid var(--line); border-radius: 11px; background: #fbfcff; }
+    .metric span { display: block; color: var(--muted); font-size: 12px; line-height: 1.4; }
+    .metric strong { display: block; font-size: 19px; margin-top: 6px; overflow-wrap: anywhere; color: var(--ink); }
+    .metric small, .help { font-size: 12px; color: var(--muted); }
+    .help { margin-top: 10px !important; }
+    .formula { overflow-wrap: anywhere; }
+    .chart-wrap { width: 100%; overflow: hidden; }
+    .chart-wrap svg { width: 100%; height: auto; display: block; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
+    .interpretation { padding: 15px; background: #f7f8ff; border-radius: 10px; border: 1px solid #e5e8ff; color: #34415e !important; line-height: 1.6; }
+    .error { color: #b42318 !important; background: #fff3f2; border: 1px solid #ffd6d2; padding: 10px; border-radius: 8px; margin-top: 12px !important; font-size: 13px !important; }
+
+    /* Callout box for clarification */
+    .notice-box {
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px;
+      padding: 14px 16px; margin-top: 12px; font-size: 13.5px; color: #1e40af; line-height: 1.55;
+    }
+    .notice-box strong { font-weight: 700; color: #1e3a8a; }
+
+    @media (max-width: 800px) {
+      .module-grid { grid-template-columns: 1fr; }
+      .layout { grid-template-columns: 1fr; }
+      .wide { grid-column: auto; }
+      .topbar { align-items: flex-start; flex-direction: column; gap: 10px; }
+      main { padding: 28px 17px 48px; }
+      .hero { padding: 29px 24px; }
+    }
+    @media (max-width: 450px) { .input-grid, .metrics { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="brand">AIML <span>Probability Lab</span></div>
+    <nav aria-label="Main navigation">
+      <button class="active" data-page="home">Home</button>
+      <button data-page="normal">Normal Distribution</button>
+      <button data-page="exponential">Exponential Distribution</button>
+      <button data-page="clt">Central Limit Theorem</button>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+<footer>Continuous Probability Distributions · Undergraduate AIML Laboratory</footer>
+
+<script>
+const modules = {
+ normal: { eyebrow: "Module 01 · Manufacturing", title: "Normal Distribution", subtitle: "Manufacturing Quality Control" },
+ exponential: { eyebrow: "Module 02 · Cloud Computing", title: "Exponential Distribution", subtitle: "Cloud Request Inter-arrival Time" },
+ clt: { eyebrow: "Module 03 · Warehouse Operations", title: "Central Limit Theorem", subtitle: "Warehouse Processing Time" }
+};
+
+function homePage() {
+  return `<section class="hero">
+    <div class="eyebrow">Undergraduate AIML Laboratory</div>
+    <h1>Continuous Probability Distributions: Industry Applications</h1>
+    <p>Explore how continuous probability distributions solve real-world problems in manufacturing quality control, cloud microservices architecture, and supply chain logistics.</p>
+  </section>
+  <div class="section-heading">
+    <h2>Learning Modules</h2>
+    <p>Select a continuous probability distribution module to begin your analysis.</p>
+  </div>
+  <section class="module-grid">
+    ${Object.entries(modules).map(([key, item], i) => `
+      <button class="module-card" data-page="${key}">
+        <div class="number">0${i + 1}</div>
+        <h3>${item.title}</h3>
+        <p>${item.subtitle}</p>
+        <span class="tag">Explore module →</span>
+      </button>
+    `).join("")}
+  </section>`;
+}
+
+function normalPage() {
+  return `
+<div class="page-title">
+  <div class="eyebrow" style="color:var(--primary)">Module 01 · Manufacturing</div>
+  <h1>Normal Distribution</h1>
+  <p>Manufacturing Quality Control · Study how shaft diameters vary around a target size and estimate the percentage of products outside acceptable limits.</p>
+</div>
+<section class="layout">
+  <article class="panel wide">
+    <h2>Industry Problem Statement</h2>
+    <p>A factory produces precision metal shafts with a target diameter of 10 mm. Small, random mechanical variations occur during manufacturing. The quality engineering team uses the Normal Distribution to model shaft diameter variation, calculate tolerance compliance, and predict defect rates against engineering specifications.</p>
+  </article>
+  
+  <article class="panel">
+    <h2>Input Parameters</h2>
+    <div class="input-grid">
+      <div class="field"><label for="mu">Mean diameter μ (mm)</label><input id="mu" type="number" step="0.01" value="10"></div>
+      <div class="field"><label for="sigma">Standard deviation σ (mm)</label><input id="sigma" type="number" step="0.001" value="0.05"></div>
+      <div class="field"><label for="lower">Lower specification limit (mm)</label><input id="lower" type="number" step="0.01" value="9.90"></div>
+      <div class="field"><label for="upper">Upper specification limit (mm)</label><input id="upper" type="number" step="0.01" value="10.10"></div>
+      <div class="field" style="grid-column: 1 / -1;"><label for="xvalue">Selected diameter x (mm)</label><input id="xvalue" type="number" step="0.01" value="10.02"></div>
+    </div>
+    <p class="help">Default settings: Target mean μ = 10 mm, σ = 0.05 mm, Tolerance: [9.90 mm, 10.10 mm].</p>
+    <div id="validation"></div>
+  </article>
+  
+  <article class="panel">
+    <h2>Mathematical Formulas</h2>
+    <div class="formula">f(x) = 1/(σ√(2π)) · e<sup>−(x−μ)² / (2σ²)</sup></div>
+    <div style="height:10px"></div>
+    <div class="formula">P(a ≤ X ≤ b) = Φ((b−μ)/σ) − Φ((a−μ)/σ)</div>
+    <p class="help">Where Φ(z) is the Standard Normal Cumulative Distribution Function (CDF).</p>
+  </article>
+  
+  <article class="panel wide">
+    <h2>Interactive Calculation Results</h2>
+    <div class="metrics" id="metrics"></div>
+  </article>
+  
+  <article class="panel wide">
+    <h2>Normal Density Curve & Quality Regions</h2>
+    <div class="chart-wrap" id="normalChart"></div>
+    <div class="legend">
+      <span><i style="background:#e4a33b"></i>Below Lower Limit (Defective)</span>
+      <span><i style="background:#4e9b78"></i>Acceptable Region (Pass)</span>
+      <span><i style="background:#d66b6b"></i>Above Upper Limit (Defective)</span>
+      <span><i style="background:#4057d6"></i>PDF Curve f(x)</span>
+    </div>
+  </article>
+  
+  <article class="panel wide">
+    <h2>Quality Control Interpretation</h2>
+    <p class="interpretation" id="interpretation">Results will appear here.</p>
+  </article>
+</section>`;
+}
+
+function exponentialPage() {
+  return `
+<div class="page-title">
+  <div class="eyebrow" style="color:var(--primary)">Module 02 · Cloud Computing</div>
+  <h1>Exponential Distribution</h1>
+  <p>Cloud Request Inter-arrival Time · Analyze waiting times between consecutive API incoming requests in microservices architecture.</p>
+</div>
+<section class="layout">
+  <article class="panel wide">
+    <h2>Industry Problem Statement</h2>
+    <p>In cloud microservices architecture, incoming user traffic at an API gateway is modeled as a continuous arrival stream. When requests arrive independently and at a constant average rate, the number of arrivals in any fixed time interval follows a <strong>Poisson distribution</strong>, while the <strong>inter-arrival time $T$</strong> (the time elapsed between consecutive arrivals) follows an <strong>Exponential Distribution</strong>.</p>
+    <div class="notice-box">
+      <strong>Important Modeling Distinction:</strong> Inter-arrival time measures the idle waiting time <em>between consecutive incoming requests</em> entering the cloud gateway. It is <strong>NOT</strong> equivalent to server processing time, execution duration, or network response latency. This model strictly assumes a <strong>constant-rate Poisson arrival process</strong>.
+    </div>
+  </article>
+
+  <article class="panel">
+    <h2>Input Parameters</h2>
+    <div class="input-grid">
+      <div class="field" style="grid-column: 1 / -1;">
+        <label for="exp_lambda">Arrival rate λ (requests per minute)</label>
+        <input id="exp_lambda" type="number" step="0.1" value="12">
+      </div>
+      <div class="field" style="grid-column: 1 / -1;">
+        <label for="exp_t">Time threshold t (seconds)</label>
+        <input id="exp_t" type="number" step="0.1" value="5">
+      </div>
+      <div class="field">
+        <label for="exp_t1">Memoryless t₁ (seconds)</label>
+        <input id="exp_t1" type="number" step="0.1" value="3">
+      </div>
+      <div class="field">
+        <label for="exp_t2">Memoryless t₂ (seconds, t₂ ≥ t₁)</label>
+        <input id="exp_t2" type="number" step="0.1" value="8">
+      </div>
+    </div>
+    <p class="help">Default rate λ = 12 req/min (0.20 req/sec). Adjust parameter values to re-evaluate model.</p>
+    <div id="exp_validation"></div>
+  </article>
+
+  <article class="panel">
+    <h2>Mathematical Formulas</h2>
+    <div class="formula">f(t) = λ · e<sup>−λt</sup> &nbsp;&nbsp; (for t ≥ 0)</div>
+    <div style="height:10px"></div>
+    <div class="formula">P(T ≤ t) = 1 − e<sup>−λt</sup> &nbsp;|&nbsp; P(T > t) = e<sup>−λt</sup></div>
+    <div style="height:10px"></div>
+    <div class="formula">E[T] = 1/λ &nbsp;|&nbsp; Var(T) = 1/λ²</div>
+    <p class="help">Time units must be converted consistently (seconds vs. minutes) prior to probability calculations.</p>
+  </article>
+
+  <article class="panel wide">
+    <h2>Interactive Calculation Results</h2>
+    <div class="metrics" id="exp_metrics"></div>
+  </article>
+
+  <article class="panel wide">
+    <h2>Exponential Probability Density & Shaded Region</h2>
+    <div class="chart-wrap" id="expChart"></div>
+    <div class="legend">
+      <span><i style="background:#4057d6"></i>Cumulative Probability P(T ≤ t) [Shaded Region]</span>
+      <span><i style="background:#cbd5e1"></i>Exceedance Region P(T > t)</span>
+      <span><i style="background:#17233b"></i>Density Curve f(t)</span>
+      <span><i style="background:#e11d48"></i>Mean Inter-arrival Time E[T]</span>
+    </div>
+  </article>
+
+  <article class="panel wide">
+    <h2>Understanding the Memoryless Property</h2>
+    <div class="interpretation" id="exp_memoryless"></div>
+  </article>
+
+  <article class="panel wide">
+    <h2>Cloud Infrastructure Interpretation</h2>
+    <p class="interpretation" id="exp_interpretation">Results will appear here.</p>
+  </article>
+</section>`;
+}
+
+function cltPage() {
+  return `<div class="page-title">
+    <div class="eyebrow" style="color:var(--primary)">${modules.clt.eyebrow}</div>
+    <h1>${modules.clt.title}</h1>
+    <p>${modules.clt.subtitle}</p>
+  </div>
+  <section class="layout">
+    <article class="panel wide">
+      <h2>Industry Problem Statement</h2>
+      <p>A fulfillment center processes thousands of orders daily. While individual order processing times may follow arbitrary, non-normal distributions, the Central Limit Theorem (CLT) states that the distribution of sample averages approaches a Normal Distribution as the sample size increases.</p>
+    </article>
+    <article class="panel"><h2>Input Parameters</h2><div class="placeholder">Module input controls under implementation.</div></article>
+    <article class="panel"><h2>Mathematical Formula</h2><div class="placeholder">Formula and theoretical derivations under implementation.</div></article>
+    <article class="panel"><h2>Interactive Calculation</h2><div class="placeholder">Monte Carlo simulation engine under implementation.</div></article>
+    <article class="panel"><h2>Dynamic Visualization</h2><div class="placeholder">Histogram and sampling distribution visualizer under implementation.</div></article>
+    <article class="panel wide"><h2>Interpretation of Results</h2><p>Interpretation and sample convergence results will appear here.</p></article>
+  </section>`;
+}
+
+// Normal Distribution Helper Functions
+function erf(z) {
+  const sign = z < 0 ? -1 : 1;
+  const x = Math.abs(z);
+  const t = 1 / (1 + 0.3275911 * x);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  return sign * y;
+}
+function cdf(z) { return 0.5 * (1 + erf(z / Math.sqrt(2))); }
+function pdf(x, mu, sigma) {
+  const z = (x - mu) / sigma;
+  return Math.exp(-0.5 * z * z) / (sigma * Math.sqrt(2 * Math.PI));
+}
+function fmt(v, d = 4) { return Number.isFinite(v) ? v.toFixed(d) : '—'; }
+
+// Update Normal Module
+function updateNormal() {
+  const ids = ['mu', 'sigma', 'lower', 'upper', 'xvalue'];
+  const el = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+  if (!el.mu) return;
+  
+  const vals = ids.map(id => el[id].value.trim());
+  const [mu, sigma, lower, upper, x] = vals.map(Number);
+  const msg = document.getElementById('validation');
+  
+  if (vals.some(v => v === '') || vals.some(v => !Number.isFinite(Number(v)))) {
+    msg.innerHTML = '<p class="error">Please enter a valid numeric value in all input fields.</p>';
+    return;
+  }
+  if (sigma <= 0) {
+    msg.innerHTML = '<p class="error">Standard deviation σ must be strictly greater than zero.</p>';
+    return;
+  }
+  if (lower >= upper) {
+    msg.innerHTML = '<p class="error">Lower specification limit must be strictly less than upper specification limit.</p>';
+    return;
+  }
+  msg.innerHTML = '';
+  
+  const pL = cdf((lower - mu) / sigma);
+  const pU = 1 - cdf((upper - mu) / sigma);
+  const pOK = cdf((upper - mu) / sigma) - cdf((lower - mu) / sigma);
+  const pBad = pL + pU;
+  const d = pdf(x, mu, sigma);
+  
+  document.getElementById('metrics').innerHTML = `
+    <div class="metric"><span>1. Density at x = ${fmt(x, 3)} mm</span><strong>${fmt(d, 5)} mm⁻¹</strong><small>PDF height f(x)</small></div>
+    <div class="metric"><span>2. Within Specification</span><strong>${fmt(pOK * 100, 4)}%</strong><small>P(${fmt(lower, 2)} ≤ X ≤ ${fmt(upper, 2)})</small></div>
+    <div class="metric"><span>3. Below Lower Limit</span><strong>${fmt(pL * 100, 4)}%</strong><small>Undersized defect rate</small></div>
+    <div class="metric"><span>4. Above Upper Limit</span><strong>${fmt(pU * 100, 4)}%</strong><small>Oversized defect rate</small></div>
+    <div class="metric"><span>5. Expected Defect Rate</span><strong>${fmt(pBad * 100, 4)}%</strong><small>Total non-conforming items</small></div>
+    <div class="metric"><span>Expected Yield Rate</span><strong>${fmt(pOK * 100, 4)}%</strong><small>Conforming items per batch</small></div>
+  `;
+  
+  document.getElementById('interpretation').textContent = 
+    `For a production process running at mean μ = ${fmt(mu, 3)} mm with standard deviation σ = ${fmt(sigma, 3)} mm, approximately ` +
+    `${fmt(pOK * 100, 3)}% of manufactured shafts satisfy the specification interval [${fmt(lower, 3)} mm, ${fmt(upper, 3)} mm]. ` +
+    `The expected total defect rate is ${fmt(pBad * 100, 3)}% (${fmt(pL * 100, 3)}% undersized and ${fmt(pU * 100, 3)}% oversized). ` +
+    `At diameter x = ${fmt(x, 3)} mm, the probability density function value is ${fmt(d, 5)} mm⁻¹.`;
+    
+  drawNormalChart(mu, sigma, lower, upper, x);
+}
+
+function drawNormalChart(mu, sigma, lower, upper, x) {
+  const W = 850, H = 330, L = 65, R = 22, T = 28, B = 48;
+  const base = H - B, pw = W - L - R, ph = H - T - B;
+  const min = Math.min(mu - 4 * sigma, lower - 0.8 * sigma);
+  const max = Math.max(mu + 4 * sigma, upper + 0.8 * sigma);
+  const peak = pdf(mu, mu, sigma) * 1.12;
+  const X = v => L + (v - min) / (max - min) * pw;
+  const Y = v => base - v / peak * ph;
+  const n = 260;
+  
+  function areaPath(a, b) {
+    let pts = [];
+    for (let i = 0; i <= n; i++) {
+      let v = a + (b - a) * i / n;
+      pts.push([X(v), Y(pdf(v, mu, sigma))]);
+    }
+    return `M ${X(a)} ${base} L ${pts.map(q => q.join(' ')).join(' L ')} L ${X(b)} ${base} Z`;
+  }
+  
+  let line = [];
+  for (let i = 0; i <= n; i++) {
+    let v = min + (max - min) * i / n;
+    line.push([X(v), Y(pdf(v, mu, sigma))]);
+  }
+  const curve = line.map((q, i) => (i ? 'L' : 'M') + q.join(' ')).join(' ');
+  const marker = (v, label, color) => 
+    `<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${base}" stroke="${color}" stroke-width="2" stroke-dasharray="5 4"/>` +
+    `<text x="${X(v)}" y="${T + 12}" text-anchor="middle" font-size="11" font-weight="600" fill="${color}">${label}</text>`;
+  const ticks = Array.from({ length: 5 }, (_, i) => min + (max - min) * i / 4);
+  
+  document.getElementById('normalChart').innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Normal distribution curve">
+      <line x1="${L}" y1="${base}" x2="${W - R}" y2="${base}" stroke="#8792a8"/>
+      <line x1="${L}" y1="${T}" x2="${L}" y2="${base}" stroke="#8792a8"/>
+      <path d="${areaPath(min, lower)}" fill="#e4a33b" opacity=".6"/>
+      <path d="${areaPath(lower, upper)}" fill="#4e9b78" opacity=".45"/>
+      <path d="${areaPath(upper, max)}" fill="#d66b6b" opacity=".6"/>
+      <path d="${curve}" fill="none" stroke="#4057d6" stroke-width="3"/>
+      ${marker(lower, 'LSL', '#bd7b19')}
+      ${marker(mu, 'μ', '#4057d6')}
+      ${marker(x, 'x', '#17233b')}
+      ${marker(upper, 'USL', '#bd5555')}
+      ${ticks.map(v => `
+        <line x1="${X(v)}" y1="${base}" x2="${X(v)}" y2="${base + 5}" stroke="#8792a8"/>
+        <text x="${X(v)}" y="${base + 20}" text-anchor="middle" font-size="11" fill="#65718a">${v.toFixed(2)}</text>
+      `).join('')}
+      <text x="${L + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="12" fill="#65718a">Shaft Diameter (mm)</text>
+      <text x="18" y="${T + ph / 2}" transform="rotate(-90 18 ${T + ph / 2})" text-anchor="middle" font-size="12" fill="#65718a">Probability Density</text>
+    </svg>`;
+}
+
+// Update Exponential Module
+function updateExponential() {
+  const ids = ['exp_lambda', 'exp_t', 'exp_t1', 'exp_t2'];
+  const el = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+  if (!el.exp_lambda) return;
+
+  const vals = ids.map(id => el[id].value.trim());
+  const [lambdaMin, tSec, t1Sec, t2Sec] = vals.map(Number);
+  const msg = document.getElementById('exp_validation');
+
+  if (vals.some(v => v === '') || vals.some(v => !Number.isFinite(Number(v)))) {
+    msg.innerHTML = '<p class="error">Please enter valid numeric values for all parameters.</p>';
+    return;
+  }
+  if (lambdaMin <= 0) {
+    msg.innerHTML = '<p class="error">Arrival rate λ must be strictly greater than 0 requests per minute.</p>';
+    return;
+  }
+  if (tSec < 0) {
+    msg.innerHTML = '<p class="error">Time threshold t must be non-negative (t ≥ 0 seconds).</p>';
+    return;
+  }
+  if (t1Sec < 0 || t2Sec < 0) {
+    msg.innerHTML = '<p class="error">Conditional time thresholds t₁ and t₂ must be non-negative.</p>';
+    return;
+  }
+  if (t2Sec < t1Sec) {
+    msg.innerHTML = '<p class="error">Conditional threshold t₂ must be greater than or equal to t₁ (t₂ ≥ t₁).</p>';
+    return;
+  }
+  msg.innerHTML = '';
+
+  // Unit Conversions
+  const lambdaSec = lambdaMin / 60.0; // rate in req/sec
+  
+  // Mean & Variance
+  const meanSec = 1 / lambdaSec;       // seconds
+  const meanMin = 1 / lambdaMin;       // minutes
+  const varSec = 1 / (lambdaSec * lambdaSec); // sec²
+  const varMin = 1 / (lambdaMin * lambdaMin); // min²
+
+  // Probabilities
+  const pLess = 1 - Math.exp(-lambdaSec * tSec);
+  const pGreater = Math.exp(-lambdaSec * tSec);
+
+  // Memoryless verification calculations
+  const deltaT = t2Sec - t1Sec;
+  const pT1 = Math.exp(-lambdaSec * t1Sec);
+  const pT2 = Math.exp(-lambdaSec * t2Sec);
+  const pCond = Math.exp(-lambdaSec * deltaT); // P(T > t2 | T > t1) = P(T > t2 - t1)
+
+  // Update Metrics
+  document.getElementById('exp_metrics').innerHTML = `
+    <div class="metric">
+      <span>1. Mean Inter-arrival Time (E[T])</span>
+      <strong>${fmt(meanSec, 3)} seconds</strong>
+      <small>${fmt(meanMin, 4)} minutes (1/λ)</small>
+    </div>
+    <div class="metric">
+      <span>2. Variance of Inter-arrival Time (Var(T))</span>
+      <strong>${fmt(varSec, 3)} sec²</strong>
+      <small>${fmt(varMin, 5)} min² (1/λ²)</small>
+    </div>
+    <div class="metric">
+      <span>3. Cumulative Prob. P(T ≤ ${fmt(tSec, 2)} s)</span>
+      <strong>${fmt(pLess * 100, 3)}%</strong>
+      <small>Prob. request arrives within ${fmt(tSec, 2)} s</small>
+    </div>
+    <div class="metric">
+      <span>4. Exceedance Prob. P(T > ${fmt(tSec, 2)} s)</span>
+      <strong>${fmt(pGreater * 100, 3)}%</strong>
+      <small>Prob. waiting longer than ${fmt(tSec, 2)} s</small>
+    </div>
+    <div class="metric" style="grid-column: 1 / -1;">
+      <span>5. Memoryless Property Verification: P(T > ${fmt(t2Sec, 2)} s | T > ${fmt(t1Sec, 2)} s)</span>
+      <strong>P(T > ${fmt(t2Sec, 2)} | T > ${fmt(t1Sec, 2)}) = P(T > ${fmt(deltaT, 2)}) = ${fmt(pCond * 100, 3)}%</strong>
+      <small>Unconditional P(T > ${fmt(t2Sec, 2)} s) = ${fmt(pT2 * 100, 3)}% | P(T > ${fmt(t1Sec, 2)} s) = ${fmt(pT1 * 100, 3)}% | Ratio = ${fmt((pT2 / pT1) * 100, 3)}%</small>
+    </div>
+  `;
+
+  // Memoryless Explanation Box
+  document.getElementById('exp_memoryless').innerHTML = `
+    <strong>Plain-Language Explanation of the Memoryless Property:</strong><br>
+    The Exponential Distribution is unique among continuous distributions because it is <em>memoryless</em>. 
+    This means the system <strong>"forgets" how long it has already been waiting</strong>. 
+    <br><br>
+    In cloud server terms: If no API request has arrived in the first <strong>t₁ = ${fmt(t1Sec, 2)} seconds</strong>, the probability that you must wait an additional <strong>Δt = ${fmt(deltaT, 2)} seconds</strong> (reaching total threshold <strong>t₂ = ${fmt(t2Sec, 2)} seconds</strong>) is <em>exactly identical</em> to the probability of waiting ${fmt(deltaT, 2)} seconds starting from scratch:
+    <br><br>
+    <div style="text-align:center; font-weight:600; font-family:Georgia, serif; color:#263b91; font-size:16px;">
+      P(T > ${fmt(t1Sec, 2)} + ${fmt(deltaT, 2)} &nbsp;|&nbsp; T > ${fmt(t1Sec, 2)}) = P(T > ${fmt(deltaT, 2)}) = e<sup>−(${fmt(lambdaSec, 4)} × ${fmt(deltaT, 2)})</sup> = ${(pCond * 100).toFixed(2)}%
+    </div>
+    <br>
+    Past waiting time does not make an incoming request any more or less likely to arrive in the next second.
+  `;
+
+  // Interpretation Text
+  document.getElementById('exp_interpretation').textContent = 
+    `At an incoming cloud arrival rate of λ = ${fmt(lambdaMin, 2)} requests/min (${fmt(lambdaSec, 4)} req/sec), ` +
+    `the expected average idle time between consecutive API requests is E[T] = ${fmt(meanSec, 2)} seconds. ` +
+    `There is a ${fmt(pLess * 100, 2)}% probability that the next request will arrive within ${fmt(tSec, 2)} seconds, ` +
+    `and a ${fmt(pGreater * 100, 2)}% chance that the server will remain idle for more than ${fmt(tSec, 2)} seconds.`;
+
+  drawExponentialChart(lambdaSec, tSec, t1Sec, t2Sec, meanSec);
+}
+
+function drawExponentialChart(lambdaSec, tSec, t1Sec, t2Sec, meanSec) {
+  const W = 850, H = 330, L = 65, R = 22, T = 28, B = 48;
+  const base = H - B, pw = W - L - R, ph = H - T - B;
+  
+  // X axis domain: 0 to max(3 * mean, max_input * 1.25)
+  const maxX = Math.max(meanSec * 3.5, tSec * 1.4, t2Sec * 1.25, 10);
+  const minX = 0;
+  const expPdf = t => lambdaSec * Math.exp(-lambdaSec * t);
+  const maxY = lambdaSec * 1.15; // Peak height at t=0 plus margin
+
+  const X = v => L + (v - minX) / (maxX - minX) * pw;
+  const Y = v => base - (v / maxY) * ph;
+  const n = 260;
+
+  // Shaded path for P(T <= t)
+  function areaPath(a, b) {
+    let pts = [];
+    const limitB = Math.min(b, maxX);
+    for (let i = 0; i <= n; i++) {
+      let v = a + (limitB - a) * i / n;
+      pts.push([X(v), Y(expPdf(v))]);
+    }
+    return `M ${X(a)} ${base} L ${pts.map(q => q.join(' ')).join(' L ')} L ${X(limitB)} ${base} Z`;
+  }
+
+  // Full curve path
+  let line = [];
+  for (let i = 0; i <= n; i++) {
+    let v = minX + (maxX - minX) * i / n;
+    line.push([X(v), Y(expPdf(v))]);
+  }
+  const curve = line.map((q, i) => (i ? 'L' : 'M') + q.join(' ')).join(' ');
+
+  const marker = (v, label, color) => {
+    if (v > maxX) return '';
+    return `<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${base}" stroke="${color}" stroke-width="2" stroke-dasharray="4 4"/>` +
+           `<text x="${X(v)}" y="${T + 12}" text-anchor="middle" font-size="11" font-weight="600" fill="${color}">${label}</text>`;
+  };
+
+  const ticks = Array.from({ length: 6 }, (_, i) => minX + (maxX - minX) * i / 5);
+
+  document.getElementById('expChart').innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Exponential distribution probability density curve">
+      <line x1="${L}" y1="${base}" x2="${W - R}" y2="${base}" stroke="#8792a8"/>
+      <line x1="${L}" y1="${T}" x2="${L}" y2="${base}" stroke="#8792a8"/>
+      <!-- Background / Exceedance shaded area -->
+      <path d="${areaPath(0, maxX)}" fill="#cbd5e1" opacity=".4"/>
+      <!-- P(T <= t) shaded area -->
+      <path d="${areaPath(0, tSec)}" fill="#4057d6" opacity=".55"/>
+      <!-- Main PDF Curve -->
+      <path d="${curve}" fill="none" stroke="#17233b" stroke-width="3"/>
+      <!-- Lines and Markers -->
+      ${marker(meanSec, `E[T]=${fmt(meanSec, 1)}s`, '#e11d48')}
+      ${marker(tSec, `t=${fmt(tSec, 1)}s`, '#4057d6')}
+      ${marker(t1Sec, `t₁=${fmt(t1Sec, 1)}s`, '#059669')}
+      ${marker(t2Sec, `t₂=${fmt(t2Sec, 1)}s`, '#d97706')}
+      ${ticks.map(v => `
+        <line x1="${X(v)}" y1="${base}" x2="${X(v)}" y2="${base + 5}" stroke="#8792a8"/>
+        <text x="${X(v)}" y="${base + 20}" text-anchor="middle" font-size="11" fill="#65718a">${v.toFixed(1)}</text>
+      `).join('')}
+      <text x="${L + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="12" fill="#65718a">Inter-arrival Time t (seconds)</text>
+      <text x="18" y="${T + ph / 2}" transform="rotate(-90 18 ${T + ph / 2})" text-anchor="middle" font-size="12" fill="#65718a">Density f(t)</text>
+    </svg>`;
+}
+
+// Router & State Handler
+function showPage(page) {
+  const app = document.getElementById('app');
+  if (page === 'home') app.innerHTML = homePage();
+  else if (page === 'normal') app.innerHTML = normalPage();
+  else if (page === 'exponential') app.innerHTML = exponentialPage();
+  else app.innerHTML = cltPage();
+
+  document.querySelectorAll('nav button').forEach(b => {
+    b.classList.toggle('active', b.dataset.page === page);
+  });
+  
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (page === 'normal') {
+    ['mu', 'sigma', 'lower', 'upper', 'xvalue'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', updateNormal);
+    });
+    updateNormal();
+  } else if (page === 'exponential') {
+    ['exp_lambda', 'exp_t', 'exp_t1', 'exp_t2'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', updateExponential);
+    });
+    updateExponential();
+  }
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-page]');
+  if (b) showPage(b.dataset.page);
+});
+
+// Initialize on Home
+showPage('home');
+</script>
+</body>
+</html>
